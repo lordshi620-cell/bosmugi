@@ -13,6 +13,8 @@ jobs:
         with:
           gradle-version: "8.9"
       - run: unzip -o BosMugi-v2.zip
+      - run: |
+          sed -i '/^import androidx.media3.transformer.\*/a import androidx.media3.transformer.Composition' SpaceVault/app/src/main/java/id/spacevault/MainActivity.kt
       - run: gradle assembleDebug
         working-directory: SpaceVault
       - uses: actions/upload-artifact@v4
